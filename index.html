@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaswanth Madamanchi</title>
+<meta name="description" content="Jaswanth Madamanchi, AI/ML engineer. Multi-agent systems, RAG and computer vision in Python, shipped with FastAPI and Docker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a dark studio site in the askane manner, confident and crafted, for recruiters.
+   IDEA: his orchestrator as a dithered planet with six agent moons, seen through a glass lens that shows it in colour.
+   PICTURE: halftone canvas in the hero, lens previews on project rows, glass mock-ups on capability cards.
+   COLOUR and TYPE: #0b0a0d ground, white and grey text, one orange-to-pink gradient; Figtree 500 tight, Instrument Serif italic in gradient.
+   LAYOUT: split hero, tools grid, manifesto, numbered project rows, side-scrolling cards, method and rings, journey, contact, giant wordmark. */
+:root{color-scheme:dark;--bg:#0b0a0d;--ink:#f3f2f0;--mut:#8d8b90;--dim:#5c5a60;--card:#141317;--line:#242228;--g:linear-gradient(90deg,#ffb27a 0%,#ff6a1a 45%,#ff2e7e 100%);--gb:linear-gradient(90deg,#ff6a1a,#ff3d7f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,84px)}
+.sf{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1260px;margin:0 auto}
+.band{padding:clamp(72px,10vw,150px) max(5vw,16px)}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+:focus-visible{outline:2px solid #ff6a1a;outline-offset:3px;border-radius:8px}
+.b{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:12px 18px 12px 22px;border-radius:8px;font:600 15px Figtree,sans-serif;cursor:pointer;border:0;background:#fff;color:#0b0a0d;white-space:nowrap}
+.b i{display:flex;align-items:center;gap:14px;font-style:normal}.b i::before{content:"";width:1px;height:16px;background:currentColor;opacity:.35}
+.b.gr{background:var(--gb);color:#fff;box-shadow:0 10px 30px rgba(255,93,34,.35)}
+.b.dk{background:#1b1a1f;color:#fff;box-shadow:inset 0 0 0 1px #34323a}
+.b:hover i svg{transform:translate(2px,-2px)}.b svg{transition:transform .25s}
+.ey{display:block;color:#ff6a1a;font-size:15px;margin-bottom:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a1a"/><stop offset="1" stop-color="#ff2e7e"/></linearGradient><symbol id="ar" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.s{background:rgba(5,5,7,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:#1d1c21}
+.nav .in{max-width:1260px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px)}
+.logo{font:600 26px Figtree,sans-serif;letter-spacing:-.05em}
+.nl{display:flex;gap:clamp(24px,6vw,104px)}
+.nl a{font-weight:500;font-size:17px}.nl a:hover{color:#ff8a4a}
+.nav .b{min-height:42px;padding:10px 14px 10px 18px;font-size:14px}
+@media(max-width:820px){.nl{display:none}}
+</style>
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="#top">jaswanth.</a>
+  <nav class="nl" aria-label="Sections"><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a></nav>
+  <a class="b gr" href="#contact">Get in touch<i><svg width="14" height="14"><use href="#ar"/></svg></i></a>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(100vh,900px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;background:#0b0a0d}
+.ht{position:relative;z-index:2;align-self:center;padding:130px 0 80px max(5vw,16px);max-width:calc(630px + 5vw)}
+.hero h1{font-size:clamp(52px,6.4vw,94px);letter-spacing:-.02em;line-height:.95}
+.hero h1 .sf{display:block}
+.hero p{color:var(--mut);font-size:clamp(17px,1.4vw,19px);max-width:44ch;margin:28px 0 36px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.reel{display:inline-flex;align-items:center;gap:12px;margin-top:54px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.reel span{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.reel span::after{content:"";border-left:8px solid #0b0a0d;border-block:5px solid transparent;margin-left:2px}
+.art{position:relative}
+.art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;right:max(5vw,16px);bottom:28px;z-index:2;font-size:13px;color:var(--dim);text-align:right;max-width:30ch}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.ht{padding:120px max(5vw,16px) 24px}.art{height:min(92vw,460px)}.cap{bottom:8px}}
+</style>
+<section class="hero" id="top">
+  <div class="ht">
+    <span class="ey">AI/ML engineer, final-year CSE at VVIT</span>
+    <h1>I build AI agents <span class="sf">that actually ship.</span></h1>
+    <p>Multi-agent systems, RAG pipelines and computer vision in Python, deployed with FastAPI and Docker. I'm Jaswanth Madamanchi, open to AI/ML and forward-deployed engineer roles.</p>
+    <div class="ctas">
+      <a class="b gr" href="#work">See my projects<i><svg width="14" height="14"><use href="#ar"/></svg></i></a>
+      <a class="b" href="#contact">Email me<i><svg width="14" height="14"><use href="#ar"/></svg></i></a>
+    </div>
+    <a class="reel" href="https://prior-auth-agent-frontend.onrender.com"><span></span>Try my live multi-agent demo</a>
+  </div>
+  <div class="art"><canvas id="cv" aria-label="Dot-matrix drawing of an orchestrator sphere with six agent moons, seen through a moving glass lens"></canvas><div class="cap">An orchestrator and its six agents, through the lens.</div></div>
+</section>
+
+<style>
+.tl{padding-top:clamp(40px,6vw,80px);padding-bottom:0}
+.tlh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:15px;color:var(--mut)}
+.tlh em{font:italic 19px "Instrument Serif",serif;color:var(--mut)}
+.tg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line)}
+.tg div{position:relative;display:grid;place-items:center;height:118px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:600 clamp(17px,1.7vw,22px) Figtree,sans-serif;letter-spacing:-.03em;color:#a9a7ad;text-align:center;padding:8px;transition:color .3s,background .3s}
+.tg div:hover{color:#fff;background:#121115}
+.tg div::before{content:"";position:absolute;left:-4px;top:-4px;width:7px;height:7px;border:1px solid #3a383f;background:var(--bg)}
+.tg div:nth-child(6n){border-right:0}.tg div:nth-last-child(-n+6){border-bottom:0}
+@media(max-width:760px){.tg{grid-template-columns:repeat(3,minmax(0,1fr))}.tg div{height:88px}.tg div:nth-child(6n){border-right:1px solid var(--line)}.tg div:nth-child(3n){border-right:0}.tg div:nth-last-child(-n+6){border-bottom:1px solid var(--line)}.tg div:nth-last-child(-n+3){border-bottom:0}}
+</style>
+<section class="tl band" aria-label="Tools">
+  <div class="wrap">
+    <div class="tlh"><span>The stack behind my projects</span><em>Python first, then whatever ships it.</em></div>
+    <div class="tg" id="tg"></div>
+  </div>
+</section>
+
+<style>
+.man p{margin:0;font-size:clamp(30px,4.4vw,62px);font-weight:500;letter-spacing:-.025em;line-height:1.12;max-width:21ch}
+.man .sf{font-size:1.08em}
+</style>
+<section class="man band">
+  <div class="wrap"><p>I don't stop at a notebook. I take messy <span class="sf">documents,</span> rules and images, and turn them into systems people can open in a browser.</p></div>
+</section>
+
+<style>
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
+.hd p{margin:0;color:var(--mut);max-width:36ch;text-align:right;font-size:17px}
+.hd h2 .sf{display:block}
+.eye{width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 0 20px auto}
+.eye::after{content:"";width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#1a1a1a 28%,transparent 30%),conic-gradient(#ff6a1a,#ff2e7e,#7b2eff,#ff6a1a)}
+@media(max-width:700px){.hd p{text-align:left}.eye{margin-left:0}}
+.pl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:62px minmax(0,1.25fr) minmax(0,1.5fr) minmax(0,1fr) 70px 40px;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.pr .n,.pr .y{font:italic 22px "Instrument Serif",serif;color:var(--dim)}
+.pr h3{font-size:clamp(28px,3.4vw,52px);letter-spacing:-.03em;color:#cfcdd2;transition:color .3s}
+.pr .d{margin:0;color:var(--mut);font-size:15px}
+.pr .t{font-size:14px;color:var(--mut)}
+.pr svg{justify-self:end;transition:transform .3s}
+.pl:hover .pr h3{color:#5c5a60}
+.pl .pr:hover{background:#111014}
+.pl .pr:hover h3{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pr:hover svg{transform:rotate(45deg)}
+.plf{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px;color:var(--mut);font-size:15px}
+.lens{position:fixed;left:0;top:0;z-index:30;width:200px;height:200px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.4);transition:opacity .25s,transform .3s;display:grid;place-items:center;text-align:center;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 30px 60px rgba(0,0,0,.5);overflow:hidden}
+.lens.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.lens b{display:block;font:500 46px/1 Figtree,sans-serif;letter-spacing:-.04em}
+.lens span{display:block;font-size:13px;max-width:16ch;margin:6px auto 0;opacity:.9}
+@media(max-width:900px){.pr{grid-template-columns:40px minmax(0,1fr) 30px;gap:6px 14px}.pr .d,.pr .t{grid-column:2}.pr .y{display:none}.pr svg{grid-row:1;grid-column:3}}
+@media(hover:none){.lens{display:none}}
+</style>
+<section class="band" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="hd"><h2>Selected projects <span class="sf">built and shipped.</span></h2><div><span class="eye" aria-hidden="true"></span><p>Hover a row: the lens shows each project's headline result.</p></div></div>
+    <ul class="pl" id="pl"></ul>
+    <div class="plf"><span>More experiments live on my GitHub.</span><a class="b" href="https://github.com/Jaswanth-3242">View my GitHub<i><svg width="14" height="14"><use href="#ar"/></svg></i></a></div>
+  </div>
+  <div class="lens" id="lens" aria-hidden="true"></div>
+</section>
+
+<style>
+.svc{padding-inline:0}
+.svc .hd{padding-inline:max(5vw,16px);max-width:calc(1260px + 10vw);margin-inline:auto}
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(5vw,16px) 10px;scrollbar-width:none;scroll-padding-inline:max(5vw,16px)}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:none;width:min(1120px,88vw);scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;background:linear-gradient(160deg,#1a191d,#111013);box-shadow:inset 0 0 0 1px #2a282e,0 0 0 1px rgba(255,106,26,.08);overflow:hidden;min-height:520px}
+.ctx{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column}
+.ctx .num{font:italic clamp(64px,7vw,96px)/.9 "Instrument Serif",serif;color:#3a383f;margin-bottom:26px}
+.ctx .cat{font-size:14px;color:#ff6a1a}.ctx .cat.v{color:#a78bfa}
+.ctx h3{font-size:clamp(32px,3.4vw,46px);margin:8px 0 4px}
+.ctx .sub{font:italic clamp(22px,2.2vw,28px) "Instrument Serif",serif;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ctx p{color:var(--mut);margin:16px 0 0;max-width:44ch}
+.proof{margin-top:auto;padding-top:28px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:15px}
+.proof b{font-size:clamp(26px,2.8vw,36px);font-weight:500;color:#fff;letter-spacing:-.03em}
+.cbt{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ill{position:relative;border-left:1px solid #26242a;background-color:#0f0e11;background-image:radial-gradient(#2a282e 1px,transparent 1.2px);background-size:14px 14px;display:grid;place-items:center;padding:24px;overflow:hidden}
+.gl{background:rgba(32,30,36,.82);border:1px solid #3a3840;border-radius:14px;padding:14px;backdrop-filter:blur(6px);box-shadow:0 20px 40px rgba(0,0,0,.45);font-size:12.5px;color:#cfcdd2}
+.gl .bar{display:flex;gap:5px;margin-bottom:12px}.gl .bar i{width:7px;height:7px;border-radius:50%;background:#4a4850}
+.rw{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:#1b1a1f;margin-top:6px}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;background:var(--gb)}
+.dot.w{background:#3a3840}
+.fl{position:absolute}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--gb);color:#fff;font-weight:600;font-size:12.5px}
+.ln{height:7px;border-radius:4px;background:#3a3840;margin-top:7px}
+.ln.h{background:var(--gb)}
+.term{font:12.5px/1.8 ui-monospace,Menlo,monospace;color:#bdbbc1}
+.term .ok{color:#ff8a4a}
+.tabs{display:flex;gap:16px;padding:34px max(5vw,16px) 0;max-width:calc(1260px + 10vw);margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 140px;background:none;border:0;color:var(--mut);font:15px Figtree,sans-serif;text-align:left;padding:14px 0 0;cursor:pointer;position:relative;min-height:44px}
+.tabs button::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:#2a282e}
+.tabs button::after{content:"";position:absolute;left:0;top:0;height:2px;width:var(--p,0%);background:#ff5a4a;transition:width .3s}
+.tabs button.on{color:#fff}
+@media(max-width:860px){.card{grid-template-columns:1fr;min-height:0}.ill{border-left:0;border-top:1px solid #26242a;min-height:280px}}
+</style>
+<section class="svc band" id="skills" style="padding-top:0">
+  <div class="hd"><h2>What I can build. <span class="sf">Pick what your team needs.</span></h2><p>Four things I've built end to end. Each card names the project that proves it.</p></div>
+  <div class="rail" id="rail"></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Capabilities"></div>
+</section>
+
+<style>
+.mth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.mth .l{position:sticky;top:120px}
+.mth .l p{color:var(--mut);max-width:38ch;margin:24px 0 0;font-size:17px}
+.st{display:grid;gap:18px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:center;padding:clamp(22px,2.6vw,32px);border-radius:22px;background:linear-gradient(160deg,#18171b,#111013);box-shadow:inset 0 0 0 1px #2a282e}
+.sc .num{font:italic 48px/1 "Instrument Serif",serif;color:#3a383f}
+.sc h3{font-size:clamp(24px,2.4vw,30px);margin:12px 0 10px}
+.sc p{margin:0;color:var(--mut);font-size:15px}
+.sc .ill{border:0;border-radius:14px;min-height:140px;padding:14px}
+@media(max-width:900px){.mth{grid-template-columns:1fr}.mth .l{position:static}}
+@media(max-width:520px){.sc{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:clamp(40px,5vw,64px)}
+.sx{padding:26px;border-radius:22px;background:linear-gradient(160deg,#18171b,#111013);box-shadow:inset 0 0 0 1px #2a282e}
+.sx h3{font-size:26px;margin-bottom:6px}
+.sx>p{margin:0;color:var(--mut);font-size:15px}
+.rg{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
+.ri{text-align:center;width:92px}
+.ri svg{width:72px;height:72px;display:block;margin:0 auto 8px}
+.ri .bk{fill:none;stroke:#2a282e;stroke-width:4}
+.ri .fg{fill:none;stroke:url(#gr);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.ri text{fill:#fff;font:500 19px Figtree,sans-serif;text-anchor:middle;dominant-baseline:central}
+.ri span{font-size:13px;color:var(--mut);line-height:1.3;display:block}
+.bg{font-size:clamp(64px,7vw,96px);font-weight:500;letter-spacing:-.04em;line-height:1;background:var(--gb);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 10px}
+@media(max-width:980px){.stats{grid-template-columns:1fr 1fr}.stats .sx:first-child{grid-column:1/-1}}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="mth">
+      <div class="l"><h2>A method <span class="sf">that ships.</span></h2><p>Three steps, the same every time, so a workflow goes from someone's inbox to a live URL.</p></div>
+      <div class="st">
+        <div class="sc"><div><span class="num">01</span><h3>First, I map the workflow.</h3><p>Who does what today, which documents come in, and which rules decide the outcome.</p></div><div class="ill"><div class="gl" style="width:100%"><div class="ln h" style="width:60%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:50%"></div></div></div></div>
+        <div class="sc"><div><span class="num">02</span><h3>Then I build agents that check themselves.</h3><p>Focused agents, grounded with retrieval, with rule-based validation so nothing goes out unchecked.</p></div><div class="ill"><div class="gl" style="width:100%"><div class="rw"><span class="dot"></span>Extract</div><div class="rw"><span class="dot"></span>Validate</div></div></div></div>
+        <div class="sc"><div><span class="num">03</span><h3>Finally, it ships.</h3><p>A FastAPI service in a Docker container, deployed, so it's a link people can use, not a notebook.</p></div><div class="ill"><div class="gl term" style="width:100%">$ docker build .<br><span class="ok">✓ deployed</span></div></div></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="sx"><h3>Measured on my repos</h3><p>From the evaluation output of Visual Product Search.</p><div class="rg" id="rg"></div></div>
+      <div class="sx"><h3>Live, not just a demo</h3><p>The prior authorization system runs on Render, Dockerised, with a FastAPI backend.</p><div class="bg" style="font-size:clamp(48px,5vw,72px)">6 agents</div><p>in one orchestrated pipeline</p></div>
+      <div class="sx"><div class="bg">8.7</div><p>CGPA out of 10, B.Tech CSE at VVIT, 2023 to 2027.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.jr{position:relative;overflow:hidden}
+.ghost{position:absolute;left:50%;top:clamp(20px,4vw,60px);transform:translateX(-50%);font:italic clamp(120px,22vw,330px)/.8 "Instrument Serif",serif;color:#16151a;white-space:nowrap;pointer-events:none;user-select:none}
+.jr .wrap{position:relative}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:clamp(60px,10vw,170px)}
+.jc{padding:clamp(24px,3vw,36px);border-radius:22px;background:linear-gradient(160deg,#18171b,#111013);box-shadow:inset 0 0 0 1px #2a282e}
+.jc h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:24px}
+.ti{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.ti .w{font:italic 20px "Instrument Serif",serif;color:var(--mut);white-space:nowrap}
+.ti h3{font-size:21px;letter-spacing:-.015em;margin-bottom:6px}
+.ti p{margin:0;color:var(--mut);font-size:15px}
+.ce{list-style:none;margin:0;padding:0}
+.ce li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.ce li span:last-child{color:var(--mut);font-size:14px;text-align:right;flex:none;max-width:42%}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:480px){.ti{grid-template-columns:1fr;gap:2px}.ce li{flex-direction:column;gap:0}.ce li span:last-child{text-align:left;max-width:none}}
+</style>
+<section class="jr band" id="journey">
+  <div class="ghost" aria-hidden="true">Journey</div>
+  <div class="wrap">
+    <div class="two">
+      <div class="jc"><span class="ey">Education and experience</span><h2>Where I've <span class="sf">learned.</span></h2>
+        <div class="ti"><span class="w">Apr – Jun 2026</span><div><h3>AI-ML Virtual Internship</h3><p>AICTE-EduSkills with Google for Developers. CNNs, transfer learning, embeddings, similarity search and TFLite; capstone was Visual Product Search.</p></div></div>
+        <div class="ti"><span class="w">2023 – 2027</span><div><h3>B.Tech, Computer Science &amp; Engineering</h3><p>Vasireddy Venkatadri Institute of Technology (VVIT). CGPA 8.7 / 10. Data structures, algorithms, OOP and SQL.</p></div></div>
+      </div>
+      <div class="jc"><span class="ey">Credentials</span><h2>Certified <span class="sf">along the way.</span></h2><ul class="ce" id="ce"></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct .two{margin-top:clamp(40px,5vw,64px)}
+.em{display:block;font-size:clamp(20px,2.3vw,28px);font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere;margin:4px 0 16px}
+.ph{color:var(--mut);font-size:15px;margin:0 0 20px}
+.so a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line);font-size:20px;letter-spacing:-.02em;transition:color .25s,padding .25s}
+.so a span{font-size:14px;color:var(--mut);letter-spacing:0}
+.so a:hover{color:#ff8a4a;padding-inline:8px}
+form{display:grid;gap:14px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:8px;font-size:14px;color:var(--mut)}
+input,textarea{font:16px Figtree,sans-serif;color:#fff;background:#1c1b20;border:1px solid #2c2a31;border-radius:10px;padding:13px 14px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:#ff6a1a}
+textarea{min-height:140px;resize:vertical}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.fb p{margin:0;color:var(--mut);font-size:13.5px;max-width:34ch}
+#fmm{color:#ffb27a;font-size:14px;min-height:1.3em;margin:0}
+.ref{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:18px;padding:clamp(24px,3vw,40px);border-radius:22px;background:linear-gradient(160deg,#18171b,#111013);box-shadow:inset 0 0 0 1px #2a282e}
+.ref h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.15;max-width:24ch}
+.ref p{margin:8px 0 0;color:var(--mut);font-size:15px}
+@media(max-width:480px){.fr{grid-template-columns:1fr}}
+</style>
+<section class="ct band" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="hd" style="margin-bottom:0"><h2>Let's talk. <span class="sf">I reply fast.</span></h2><p>Email is quickest. The form opens your email app with the message ready.</p></div>
+    <div class="two">
+      <div class="jc">
+        <span class="ey">Reach me directly</span>
+        <a class="em" href="mailto:jaswanthmadamanchi2677@gmail.com">jaswanthmadamanchi2677@gmail.com</a>
+        <p class="ph">+91 93928 90658, Guntur, Andhra Pradesh, India</p>
+        <button class="b dk" id="cp" type="button" style="margin-bottom:24px">Copy email<i><svg width="14" height="14"><use href="#ar"/></svg></i></button>
+        <div class="so" id="so"></div>
+      </div>
+      <form class="jc" id="fm" novalidate>
+        <div class="fr"><label>Name<input id="fn" autocomplete="name"></label><label>Email<input id="fe" type="email" autocomplete="email"></label></div>
+        <label>Company<input id="fc" autocomplete="organization"></label>
+        <label>Message<textarea id="fx" placeholder="The role, the team, or the problem you'd like solved"></textarea></label>
+        <div class="fb"><p>Nothing is stored here; your email app sends the message.</p><button class="b" type="submit">Send message<i><svg width="14" height="14"><use href="#ar"/></svg></i></button></div>
+        <p id="fmm" role="status"></p>
+      </form>
+    </div>
+    <div class="ref"><div><h3>Hiring for an AI/ML or <span class="sf">forward-deployed</span> role?</h3><p>I'm open to internships and full-time roles. A 15-minute call is enough to see if I fit.</p></div><a class="b gr" href="mailto:jaswanthmadamanchi2677@gmail.com?subject=Let's%20talk%20about%20a%20role">Email me about a role<i><svg width="14" height="14"><use href="#ar"/></svg></i></a></div>
+  </div>
+</section>
+
+<style>
+footer{position:relative;overflow:hidden;padding:clamp(56px,7vw,96px) max(5vw,16px) 28px;border-top:1px solid #1d1c21;background:radial-gradient(80% 60% at 50% 120%,rgba(255,90,40,.12),transparent 70%)}
+.fg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.fg p{color:var(--mut);margin:12px 0 24px;max-width:36ch}
+.fg h4{margin:0 0 14px;font-weight:500;color:var(--mut);font-size:14px}
+.fg nav{display:grid;gap:10px}
+.fg nav a:hover{color:#ff8a4a}
+.fp{display:flex;gap:16px 28px;flex-wrap:wrap;padding:24px 0;margin-top:40px;border-top:1px solid #1d1c21;font-size:14.5px}
+.fp span{color:var(--mut);margin-right:auto;min-width:8em}
+.word{font:600 clamp(80px,21vw,320px)/.78 Figtree,sans-serif;letter-spacing:-.07em;text-align:center;margin:24px 0 30px;background:linear-gradient(180deg,#2c2a30,#141317);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;user-select:none}
+.fl2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #1d1c21;color:var(--dim);font-size:13.5px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="logo" href="#top">jaswanth.</a><p>AI/ML engineer building multi-agent systems, RAG and computer vision, shipped with FastAPI and Docker.</p><a class="b gr" href="#contact">Get in touch<i><svg width="14" height="14"><use href="#ar"/></svg></i></a></div>
+      <div><h4>On this page</h4><nav><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav></div>
+      <div><h4>Profiles</h4><nav id="fpr"></nav></div>
+    </div>
+    <div class="fp" id="fpl"><span>My projects</span></div>
+    <div class="word" aria-hidden="true">jaswanth.</div>
+    <div class="fl2"><span>© 2026 Jaswanth Madamanchi</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const A='<svg width="16" height="16"><use href="#ar"/></svg>';
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=document.getElementById('nav');
+const onS=()=>nav.classList.toggle('s',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+
+/* hero dither canvas */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W=0,H=0,S=4,cols=0,rows=0,B=null,off=null,lx=0,ly=0,tx=0,ty=0,mouse=false,LR=130,t0=performance.now();
+const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+const fbm=(x,y)=>vn(x,y)*.55+vn(x*2.1,y*2.1)*.28+vn(x*4.3,y*4.3)*.17;
+const L=[-.5,-.62,.6];{const m=Math.hypot(...L);L[0]/=m;L[1]/=m;L[2]/=m}
+const bay=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
+function sph(u,v){const d=u*u+v*v;if(d>=1)return -1;const z=Math.sqrt(1-d);return Math.max(0,u*L[0]+v*L[1]+z*L[2])}
+function bright(px,py,cx,cy,R){
+  const u=(px-cx)/R,v=(py-cy)/R,th=-.38,a=u*Math.cos(th)-v*Math.sin(th),b=u*Math.sin(th)+v*Math.cos(th);
+  for(let i=0;i<6;i++){const ang=i/6*Math.PI*2+.4,ma=1.62*Math.cos(ang),mb=.44*Math.sin(ang),mr=.13;if(mb<0&&ma*ma+mb*mb<1.05)continue;const s=sph((a-ma)/mr,(b-mb)/mr);if(s>=0)return .25+.8*s}
+  const e=Math.abs(Math.hypot(a/1.62,b/.44)-1),inS=u*u+v*v<1;
+  if(e<.03&&!(inS&&b<0))return .85;
+  const s=sph(u,v);if(s>=0)return Math.min(1,.2+.9*s+(fbm(u*5+3,v*5+1)-.5)*.6);
+  return hash(px*.37,py*.71)>.985?.55:0;
+}
+function build(){
+  const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(!W||!H)return;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  S=W<500?3.4:4.2;cols=Math.ceil(W/S);rows=Math.ceil(H/S);B=new Float32Array(cols*rows);
+  const R=Math.min(W*.36,H*.34),cx=W*.52,cy=H*.5;LR=Math.max(70,Math.min(150,W*.2));
+  off=document.createElement('canvas');off.width=cv.width;off.height=cv.height;const o=off.getContext('2d');o.setTransform(dpr,0,0,dpr,0,0);o.fillStyle='#d8d5d0';
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*S,y=j*S,bv=bright(x,y,cx,cy,R);B[j*cols+i]=bv;if(bv>bay[(j%4)*4+i%4]*1.02)o.fillRect(x,y,S*.68,S*.68)}
+  if(!lx){lx=tx=cx+R*.15;ly=ty=cy}
+}
+function frame(now){
+  if(!off)return;
+  if(!mouse&&!red){const k=(now-t0)/1000;tx=W*.52+Math.cos(k*.45)*W*.16;ty=H*.5+Math.sin(k*.7)*H*.13}
+  lx+=(tx-lx)*.07;ly+=(ty-ly)*.07;
+  ctx.clearRect(0,0,W,H);ctx.drawImage(off,0,0,W,H);
+  ctx.save();ctx.beginPath();ctx.arc(lx,ly,LR,0,Math.PI*2);ctx.clip();
+  const g=ctx.createRadialGradient(lx-LR*.3,ly-LR*.3,0,lx,ly,LR);g.addColorStop(0,'#2a2124');g.addColorStop(1,'#0e0c0f');ctx.fillStyle=g;ctx.fillRect(lx-LR,ly-LR,LR*2,LR*2);
+  const i0=Math.max(0,Math.floor((lx-LR)/S)),i1=Math.min(cols-1,Math.ceil((lx+LR)/S)),j0=Math.max(0,Math.floor((ly-LR)/S)),j1=Math.min(rows-1,Math.ceil((ly+LR)/S));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const bv=B[j*cols+i];if(bv<=.05)continue;const x=i*S,y=j*S,f=(x-lx+LR)/(2*LR);ctx.fillStyle=`rgba(${255},${Math.round(150-110*f)},${Math.round(60+70*f)},${Math.min(1,.25+bv)})`;const d=S*(.35+.6*bv);ctx.fillRect(x,y,d,d)}
+  ctx.strokeStyle='rgba(255,70,90,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(lx-LR,ly-LR*.25);ctx.quadraticCurveTo(lx,ly-LR*.32,lx+LR,ly-LR*.25);ctx.moveTo(lx-LR,ly+LR*.22);ctx.quadraticCurveTo(lx,ly+LR*.3,lx+LR,ly+LR*.22);ctx.stroke();
+  ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(lx+LR*.02,ly-LR);ctx.lineTo(lx+LR*.02,ly+LR);ctx.stroke();ctx.setLineDash([]);
+  ctx.restore();
+  const rg=ctx.createLinearGradient(lx-LR,ly-LR,lx+LR,ly+LR);rg.addColorStop(0,'rgba(255,178,122,.9)');rg.addColorStop(1,'rgba(255,46,126,.9)');
+  ctx.strokeStyle=rg;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(lx,ly,LR,0,Math.PI*2);ctx.stroke();
+  if(!red)requestAnimationFrame(frame);
+}
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse=true;tx=e.clientX-r.left;ty=e.clientY-r.top});
+cv.addEventListener('pointerleave',()=>{mouse=false});
+const ro=new ResizeObserver(()=>{build();if(red)frame(0)});ro.observe(cv);
+build();requestAnimationFrame(frame);
+
+/* tools grid */
+const tools=["Python","FastAPI","Docker","Gemini API","ChromaDB","Sentence-Transformers","TensorFlow Lite","OpenCV","Tesseract OCR","Streamlit","AWS","Vertex AI"];
+document.getElementById('tg').innerHTML=tools.map(t=>`<div>${esc(t)}</div>`).join('');
+
+/* projects */
+const P=[
+ {n:"Prior Auth AI",d:"Six-agent system that reads medical requests and drives them to an insurer decision.",t:"Multi-agent AI · RAG · FastAPI · Docker",y:"2026",u:"https://github.com/Jaswanth-3242/prior-auth-agent",v:"6 agents",s:"live on Render, end to end",g:"radial-gradient(circle at 30% 30%,#ffb27a,#ff6a1a 45%,#ff2e7e)"},
+ {n:"Visual Search",d:"Upload a photo, get its category and the five most similar catalogue items.",t:"Computer vision · TFLite · Embeddings",y:"2026",u:"https://github.com/Jaswanth-3242/visual-product-search",v:"85%",s:"test accuracy, 382 held-out images",g:"radial-gradient(circle at 30% 30%,#ff7ab0,#ff2e7e 45%,#7b2eff)"},
+ {n:"Pothole Detection",d:"Finds road damage in images and video streams with edge filtering and contours.",t:"OpenCV · Computer vision",y:"",u:"https://github.com/Jaswanth-3242",v:"Video",s:"works on images and live streams",g:"radial-gradient(circle at 30% 30%,#ffc27a,#ff6a1a 55%,#3a1a10)"},
+ {n:"AWS Portfolio",d:"Static site on S3 with IAM bucket policies, served worldwide over HTTPS via CloudFront.",t:"AWS S3 · CloudFront · IAM",y:"",u:"https://github.com/Jaswanth-3242",v:"CDN",s:"S3 in ap-south-1, global HTTPS",g:"radial-gradient(circle at 30% 30%,#ffe07a,#ff8a1a 50%,#ff2e7e)"},
+ {n:"Home Services",d:"UrbanCompany-style booking site with service listings and booking management.",t:"Express.js · Node.js · REST API",y:"",u:"https://github.com/Jaswanth-3242",v:"REST",s:"Express.js API for listings and bookings",g:"radial-gradient(circle at 30% 30%,#ff9ad0,#ff3d7f 50%,#2a1020)"}
+];
+const pl=document.getElementById('pl');
+pl.innerHTML=P.map((p,i)=>`<li><a class="pr" href="${p.u}" data-i="${i}"><span class="n">0${i+1}</span><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><span class="t">${esc(p.t)}</span><span class="y">${p.y}</span>${A}</a></li>`).join('');
+const lens=document.getElementById('lens');let lxp=0,lyp=0,mx=0,my=0,lon=false;
+pl.addEventListener('mouseover',e=>{const r=e.target.closest('.pr');if(!r)return;const p=P[r.dataset.i];lens.style.background=p.g;lens.innerHTML=`<div><b>${esc(p.v)}</b><span>${esc(p.s)}</span></div>`;lens.classList.add('on');lon=true});
+pl.addEventListener('mouseleave',()=>{lens.classList.remove('on');lon=false});
+pl.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(!lxp){lxp=mx;lyp=my}});
+(function lp(){if(lon){lxp+=(mx-lxp)*.18;lyp+=(my-lyp)*.18;lens.style.left=lxp+'px';lens.style.top=lyp+'px'}requestAnimationFrame(lp)})();
+
+/* capability cards */
+const C=[
+ {c:"Agents",cv:"",h:"Multi-agent systems",s:"Orchestrated pipelines",p:"Break a workflow into focused agents with an orchestrator, so each step is simple, testable and replaceable.",pv:"6 agents",pl:"in Prior Auth AI, live on Render",b:[["Open live demo","https://prior-auth-agent-frontend.onrender.com",1],["View code","https://github.com/Jaswanth-3242/prior-auth-agent",0]],
+  il:`<div class="gl" style="width:min(320px,90%)"><div class="bar"><i></i><i></i><i></i></div><div style="font-weight:600;margin-bottom:4px">Orchestrator</div><div class="rw"><span class="dot"></span>Document agent</div><div class="rw"><span class="dot"></span>Extraction agent</div><div class="rw"><span class="dot"></span>RAG agent</div><div class="rw"><span class="dot w"></span>Validation agent</div></div><div class="gl fl" style="right:8%;bottom:16%"><div style="opacity:.7;margin-bottom:6px">Status</div><span class="pill">APPROVED</span></div>`},
+ {c:"Document AI",cv:"",h:"RAG and document AI",s:"Grounded in your rules",p:"Read PDFs and scans with OCR, extract structured fields with an LLM, and ground every decision in retrieved rules.",pv:"4 formats",pl:"PDF, PNG, JPG and TXT handled",b:[["View code","https://github.com/Jaswanth-3242/prior-auth-agent",1]],
+  il:`<div class="gl" style="width:min(250px,70%)"><div class="bar"><i></i><i></i><i></i></div><div style="font-weight:600">referral_scan.pdf</div><div class="ln" style="width:92%"></div><div class="ln h" style="width:70%"></div><div class="ln" style="width:84%"></div><div class="ln h" style="width:55%"></div><div class="ln" style="width:76%"></div></div><div class="gl fl" style="right:7%;top:18%;width:170px"><div style="opacity:.7">ChromaDB</div><div style="font-weight:600;margin-top:4px">Payer rules retrieved</div><div class="ln h" style="width:80%"></div></div><div class="gl fl" style="left:8%;bottom:14%"><div style="opacity:.7">Extracted</div><div style="font-weight:600">patient, procedure, payer</div></div>`},
+ {c:"Vision",cv:"v",h:"Computer vision",s:"Small, fast models",p:"Train with transfer learning, evaluate properly, then quantise so models run fast on small hardware.",pv:"85%",pl:"accuracy, model 8.91 MB to 2.53 MB",b:[["View code","https://github.com/Jaswanth-3242/visual-product-search",1]],
+  il:`<div class="gl" style="width:min(320px,90%)"><div class="bar"><i></i><i></i><i></i></div><div style="position:relative;height:120px;border-radius:10px;background:radial-gradient(circle at 40% 45%,#ffb27a,#ff6a1a 30%,#3a1a14 70%)"><div style="position:absolute;left:22%;top:16%;width:46%;height:62%;border:2px solid #fff;border-radius:6px"></div><span class="pill" style="position:absolute;left:22%;top:2px;transform:translateY(-60%)">sunflower</span></div><div style="margin:10px 0 6px;opacity:.7">Top 5 similar</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${'<div style="aspect-ratio:1;border-radius:6px;background:var(--gb);opacity:.8"></div>'.repeat(5)}</div></div>`},
+ {c:"Deployment",cv:"v",h:"Deployment and cloud",s:"From notebook to URL",p:"Package models as FastAPI services, containerise them with Docker, and host them on Render or AWS with a CDN.",pv:"Live",pl:"on Render and AWS CloudFront",b:[["See it live","https://prior-auth-agent-frontend.onrender.com",1]],
+  il:`<div class="gl term" style="width:min(340px,92%)"><div class="bar"><i></i><i></i><i></i></div>$ docker build -t prior-auth .<br>$ uvicorn app.main:app<br><span class="ok">✓ FastAPI running</span><br><span class="ok">✓ deployed to Render</span></div><div class="gl fl" style="right:8%;top:14%"><div style="opacity:.7">CloudFront</div><div style="font-weight:600">HTTPS, global</div></div>`}
+];
+const rail=document.getElementById('rail'),tabs=document.getElementById('tabs');
+rail.innerHTML=C.map((c,i)=>`<article class="card" id="cap${i}"><div class="ctx"><span class="num">0${i+1}</span><span class="cat ${c.cv}">${c.c}</span><h3>${c.h}</h3><span class="sub">${c.s}</span><p>${c.p}</p><div class="proof"><span>proof</span><b>${c.pv}</b><span>${c.pl}</span></div><div class="cbt">${c.b.map(b=>`<a class="b ${b[2]?'':'dk'}" href="${b[1]}">${b[0]}<i><svg width="14" height="14"><use href="#ar"/></svg></i></a>`).join('')}</div></div><div class="ill">${c.il}</div></article>`).join('');
+tabs.innerHTML=C.map((c,i)=>`<button type="button" role="tab" data-i="${i}">${c.h}</button>`).join('');
+const cards=[...rail.children],tb=[...tabs.children];
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)cards[b.dataset.i].scrollIntoView({behavior:red?'auto':'smooth',block:'nearest',inline:'start'})});
+function upd(){const max=rail.scrollWidth-rail.clientWidth||1,pos=rail.scrollLeft/max*(C.length-1);tb.forEach((b,i)=>{const p=Math.max(0,Math.min(1,pos-i+1));b.style.setProperty('--p',p*100+'%');b.classList.toggle('on',Math.round(pos)===i)})}
+rail.addEventListener('scroll',upd,{passive:true});upd();
+rail.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=Math.round(rail.scrollLeft/(cards[0].offsetWidth+28))+(e.key==='ArrowRight'?1:-1);if(cards[i]){e.preventDefault();cards[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})}});
+rail.tabIndex=0;
+
+/* rings */
+const RG=[[85,"85","Accuracy %"],[84,".84","Macro F1"],[72,"72","% smaller"],[89,".89","Best class F1"]],rc=2*Math.PI*30;
+document.getElementById('rg').innerHTML=RG.map(r=>`<div class="ri"><svg viewBox="0 0 72 72"><circle class="bk" cx="36" cy="36" r="30"/><circle class="fg" cx="36" cy="36" r="30" stroke-dasharray="${rc}" stroke-dashoffset="${rc}" data-p="${r[0]}" transform="rotate(-90 36 36)"/><text x="36" y="36">${r[1]}</text></svg><span>${r[2]}</span></div>`).join('');
+const fg=[...document.querySelectorAll('.ri .fg')],fill=()=>fg.forEach(c=>c.style.strokeDashoffset=rc*(1-c.dataset.p/100));
+if('IntersectionObserver' in window&&!red){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){fill();io.disconnect()}},{threshold:.4});io.observe(document.getElementById('rg'))}else fill();
+
+/* certs */
+const CT=[["AI Agents and Agentic AI with Python & Generative AI","Vanderbilt, Coursera"],["AI Agents and Agentic AI Architecture in Python","Vanderbilt, Coursera"],["OpenAI GPTs: Creating Your Own Custom AI Assistants","Vanderbilt, Coursera"],["IBM Data Science Professional Certificate","IBM, Coursera"],["Prompt Design in Vertex AI & Gen AI","Google Cloud Skills Boost"],["AWS Cloud Foundations","AWS"],["AWS Cloud Essentials","AWS"],["SQL (Basic)","HackerRank"],["Problem Solving in Python","CodeChef"]];
+document.getElementById('ce').innerHTML=CT.map(c=>`<li><span>${esc(c[0])}</span><span>${c[1]}</span></li>`).join('');
+
+/* socials */
+const SO=[["LinkedIn","jaswanth-madamanchi","https://www.linkedin.com/in/jaswanth-madamanchi-5b20262b6/"],["GitHub","Jaswanth-3242","https://github.com/Jaswanth-3242"],["LeetCode","jaswanth_madamanchi","https://leetcode.com/u/jaswanth_madamanchi/"],["HackerRank","jaswanthmadaman2","https://www.hackerrank.com/profile/jaswanthmadaman2"]];
+document.getElementById('so').innerHTML=SO.map(s=>`<a href="${s[2]}">${s[0]}<span>${s[1]} ↗</span></a>`).join('');
+document.getElementById('fpr').innerHTML=SO.map(s=>`<a href="${s[2]}">${s[0]}</a>`).join('');
+document.getElementById('fpl').insertAdjacentHTML('beforeend',P.map(p=>`<a href="${p.u}">${esc(p.n)}</a>`).join(''));
+
+/* copy + form */
+const EM='jaswanthmadamanchi2677@gmail.com',cp=document.getElementById('cp'),cpl=cp.firstChild;
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EM);cpl.textContent='Copied'}catch(e){cpl.textContent='Select the address above'}setTimeout(()=>cpl.textContent='Copy email',2200)});
+const fm=document.getElementById('fm'),msg=document.getElementById('fmm');
+fm.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim(),n=v('fn'),em=v('fe'),x=v('fx'),c=v('fc');
+ if(!n||!em||!x){msg.textContent='Add your name, email and a message so I can reply.';return}
+ if(!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='That email address looks incomplete. Check it and try again.';return}
+ location.href='mailto:'+EM+'?subject='+encodeURIComponent('Hello from '+n+(c?' at '+c:''))+'&body='+encodeURIComponent(x+'\n\n'+n+'\n'+em);
+ msg.textContent='Your email app should open with the message ready. If it doesn\'t, write to '+EM+'.'});
+}
+</script>
+</body>
+</html>
